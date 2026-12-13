@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>A place you can rest</title>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Quicksand:wght@500;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body data-scene="1">
+  <canvas id="gl" tabindex="0" aria-label="Interactive 3D scene"></canvas>
+
+  <!-- scene 1 -->
+  <p id="bowHint" class="hint ui s1" aria-live="polite">Tap to nock an arrow</p>
+  <div id="power" class="ui s1"><i></i></div>
+
+  <!-- scene 2 -->
+  <section class="ui s2" id="letterScene">
+    <button id="envelope" type="button" aria-label="Open the letter">
+      <span class="env-back"></span>
+      <span class="env-paper"><em>A place you can rest</em></span>
+      <span class="env-front"></span>
+      <span class="env-flap"></span>
+      <span class="env-seal">✿</span>
+    </button>
+    <p class="hint" id="envHint">Tap the letter to open it</p>
+    <button id="toXmas" type="button" class="next" hidden><span>Next: a little Christmas</span><b
+        aria-hidden="true">❄</b></button>
+  </section>
+  <div id="songDock" class="ui s2">
+    <div class="song-wrap">
+      <div id="songMenu" class="disk-fan" role="menu" aria-label="Choose a song" aria-hidden="true"></div>
+      <button id="songBtn" type="button" aria-expanded="false" aria-controls="songMenu">
+        <span class="song-note" aria-hidden="true">♫</span>
+        <span class="song-text">Play A Song</span>
+      </button>
+    </div>
+  </div>
+  <div id="sheetWrap" role="dialog" aria-modal="true" aria-labelledby="letterTitle" inert>
+    <article id="sheet">
+      <button class="close" id="sheetClose" type="button" aria-label="Close the letter">×</button>
+      <h1 id="letterTitle">For Pearl</h1>
+      <div id="letterBody"></div>
+      <button class="sheet-more" id="letterMore" type="button" aria-label="Scroll down" hidden>⌄</button>
+    </article>
+  </div>
+
+  <!-- scene 3 -->
+  <p id="loading" class="hint ui s3">Trimming the tree…</p>
+  <div id="holders" class="ui s3"></div>
+  <p id="lookHint" class="hint ui s3">Drag to walk around the tree · drag up to look down at the grass</p>
+  <div id="xmasBanner" class="ui s3" aria-hidden="true">
+    <span class="xmas-lights"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    <span class="xmas-text">ADVANCE MERRY CHRISTMAS</span>
+    <span class="xmas-lights"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+  </div>
+  <div class="music ui s3">
+    <button id="musicBtn" type="button" aria-label="Play song">▶</button>
+    <div><strong id="musicTitle">Mistletoe</strong><small id="musicArtist">Christmas</small>
+      <input id="musicSeek" type="range" min="0" max="100" value="0" aria-label="Seek" disabled>
+    </div>
+    <audio id="xmasAudio" src="assets/sounds/MISTLETOE.mp3" preload="metadata" loop></audio>
+  </div>
+  <audio id="audio" preload="auto" loop></audio>
+  <div id="photoOverlay" role="dialog" aria-modal="true" aria-labelledby="photoCaption" inert>
+    <figure>
+      <button class="close" id="photoClose" type="button" aria-label="Close photo">×</button>
+      <img id="photoImg" alt="">
+      <div id="photoFallback" hidden>✿<small></small></div>
+      <figcaption id="photoCaption"></figcaption>
+    </figure>
+  </div>
+
+  <div id="veil"></div>
+
+  <script src="vendor/three.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/bow.js"></script>
+  <script src="js/letter.js"></script>
+  <script src="js/tree.js"></script>
+  <script>App.start();</script>
+</body>
+
+</html>
